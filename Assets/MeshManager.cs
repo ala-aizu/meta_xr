@@ -4,17 +4,24 @@ using Meta.XR.MRUtilityKit;
 
 public class MeshManager : MonoBehaviour
 {
-    public DestructibleGlobalMeshSpawner meshSpawner;
-    public List<GameObject> segments = new List<GameObject>();
+    public RayGunController raygun;
 
+    private DestructibleGlobalMeshSpawner meshSpawner;
+    
+    private List<GameObject> segments = new List<GameObject>();
+
+    private DestructibleMeshComponent meshComponent;
+    
     void Start()
     {
         Log("MeshManager Start");
+        if (raygun == null) Err("raygun not set!");
+        raygun.OnHit += DestroyMeshSegment;
+
         meshSpawner = GetComponent<DestructibleGlobalMeshSpawner>();
         if (meshSpawner == null)
         {
             Err("DestructibleGlobalMeshSpawner component not found!");
-            return;
         }
         
         meshSpawner.OnDestructibleMeshCreated.AddListener(SetupMeshComponents);
@@ -23,7 +30,7 @@ public class MeshManager : MonoBehaviour
     public void SetupMeshComponents(DestructibleMeshComponent component)
     {
         Log("Setting up mesh components...");
-        
+        meshComponent = component;
         
         component.GetDestructibleMeshSegments(segments);
 
@@ -32,6 +39,17 @@ public class MeshManager : MonoBehaviour
             obj.AddComponent<MeshCollider>();
         }
         Log("Added colliders to " + segments.Count + " segments.");
+    }
+
+    public void DestroyMeshSegment(GameObject segment)
+    {
+        Log("Attempting to destroy segment: " + segment.name);
+        if (segments.Contains(segment) && 
+            meshComponent.ReservedSegment != segment)
+        {
+            meshComponent.DestroySegment(segment);
+            Log("Destroyed segment: " + segment.name);
+        }
     }
  
     private void Log(string message)

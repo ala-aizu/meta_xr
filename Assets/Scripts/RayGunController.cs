@@ -1,6 +1,8 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class RayGunController : MonoBehaviour
 {
@@ -16,6 +18,8 @@ public class RayGunController : MonoBehaviour
     public AudioClip clip;
 
     public GameObject rayImpactPrefab;
+
+    public Action<GameObject> OnHit;
 
     void Update()
     {
@@ -36,12 +40,11 @@ public class RayGunController : MonoBehaviour
 
         if (hasHit)
         {
-            endPoint = hit.point;   
+            endPoint = hit.point;
 
-            GhostController ghost = hit.collider.GetComponent<GhostController>();
-            if (ghost != null)
+            if (OnHit != null)
             {
-                ghost.KillGhost();
+                OnHit.Invoke(hit.collider.gameObject);
             }
             else
             {
