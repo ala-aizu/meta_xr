@@ -11,9 +11,12 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/scene2.unity
     guid: cfc15f13e10c14e58bf3edd7c86fb306
-  - enabled: 1
+  - enabled: 0
     path: "Assets/Samples/Meta XR Interaction \u200BSDK/83.0.0/Example Scenes/HandGrabExamples.unity"
     guid: 39ae0e546b9edc0408d3b11c6a7c2814
+  - enabled: 1
+    path: Assets/Scenes/scene3-hands.unity
+    guid: 6e2e633a39979476b9dc561cfdb51da9
   m_configObjects:
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: b49e81b1d927946b1b74508154611e8b,
       type: 2}
