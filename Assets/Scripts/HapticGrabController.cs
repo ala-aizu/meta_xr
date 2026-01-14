@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using Oculus.Interaction;
 using UnityEngine;
+using Oculus.Haptics;
 
 public class HapticGrabController : MonoBehaviour
 {
@@ -14,6 +15,9 @@ public class HapticGrabController : MonoBehaviour
 
     public Grabbable grabbable;
 
+    public HapticClip hapticClip;
+    private HapticClipPlayer player;
+
     void Start()
     {
         Log("start");
@@ -21,6 +25,7 @@ public class HapticGrabController : MonoBehaviour
         {
             Err("No Grabbable found - assign the Grabbable component");
         }
+        player = new HapticClipPlayer(hapticClip);
     }
     
     void OnEnable()
@@ -39,19 +44,29 @@ public class HapticGrabController : MonoBehaviour
         // Trigger haptics on Select (grab start)
         if (evt.Type == PointerEventType.Select)
         {
+            Log($"evt {evt.Type} - {evt.Data}");
             TriggerHapticsForActiveController();
         }
     }
 
     private void TriggerHapticsForActiveController()
     {
-        // Check which controller is active and trigger haptics
         if (OVRInput.Get(OVRInput.Button.PrimaryHandTrigger, OVRInput.Controller.RTouch))
         {
+            if (hapticClip != null)
+            {
+                player.Play(Oculus.Haptics.Controller.Right);
+                return;
+            }
             StartCoroutine(TriggerHaptics(OVRInput.Controller.RTouch));
         }
         else if (OVRInput.Get(OVRInput.Button.PrimaryHandTrigger, OVRInput.Controller.LTouch))
         {
+            if (hapticClip != null)
+            {
+                player.Play(Oculus.Haptics.Controller.Left);
+                return;
+            }
             StartCoroutine(TriggerHaptics(OVRInput.Controller.LTouch));
         }
     }

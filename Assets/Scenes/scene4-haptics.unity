@@ -1960,6 +1960,8 @@ MonoBehaviour:
   frequency: 0.7
   duration: 0.2
   grabbable: {fileID: 2104853880}
+  hapticClip: {fileID: 2460798210113038985, guid: 4ff29463c9c414d98833a193d42fcc17,
+    type: 3}
 --- !u!1001 &534118250519854573
 PrefabInstance:
   m_ObjectHideFlags: 0
