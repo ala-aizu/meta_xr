@@ -1,67 +1,48 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class HeartRateUpdate : MonoBehaviour
 {
-    public WebSocketClient webSocketClient;
-
     [Header("Heart Rate Settings")]
-    [SerializeField] private float currentHeartRate = 0;
+    [SerializeField] private float currentHeartRate;
     [SerializeField] private float minHeartRate = 40f;
     [SerializeField] private float maxHeartRate = 200f;
-    
+
     [Header("Visual Settings")]
     [SerializeField] private Color normalColor = Color.green;
     [SerializeField] private Color elevatedColor = Color.red;
     [SerializeField] private Color noSignalColor = Color.gray;
     [SerializeField] private float pulseScale = 1.2f;
     [SerializeField] private float pulseSpeed = 2f;
-    [SerializeField] private float noSignalPulseSpeed = 1f;
-    
-    private Vector3 originalScale;
-    private Renderer heartRenderer;
-    private Material heartMaterial;
 
-    // Start is called before the first frame update
+    private Vector3 originalScale;
+    private Material heartMaterial;
+    private WebSocketClient webSocketClient;
+
     void Start()
     {
         webSocketClient = GameObject.FindWithTag("ws")?.GetComponent<WebSocketClient>();
         if (webSocketClient == null)
         {
-            Debug.LogError("WebSocketClient not found. Please assign it in the inspector or ensure the GameObject with 'ws' tag has the WebSocketClient component.");
+            Debug.LogError("WebSocketClient not found. Ensure a GameObject with 'ws' tag has the WebSocketClient component.");
             return;
         }
         webSocketClient.OnHeartRateUpdate += OnHeartRateUpdate;
 
-        // Get the renderer component
-        heartRenderer = GetComponent<Renderer>();
-        if (heartRenderer != null)
-        {
-            heartMaterial = heartRenderer.material;
-        }
-        
-        // Store original scale for pulsing effect
+        var renderer = GetComponent<Renderer>();
+        if (renderer != null)
+            heartMaterial = renderer.material;
+
         originalScale = transform.localScale;
     }
 
     private void OnHeartRateUpdate(int hr)
     {
-        this.SetHeartRate(hr);
+        currentHeartRate = hr;
     }
 
-    // Update is called once per frame
     void Update()
     {
-        // Update heart rate visualization
         UpdateHeartRateVisualization();
-    }
-
-    public void SetHeartRate(int newHeartRate)
-    {
-        currentHeartRate = newHeartRate;
-        // currentHeartRate = Mathf.Clamp(newHeartRate, minHeartRate, maxHeartRate);
     }
 
     private void UpdateHeartRateVisualization()
