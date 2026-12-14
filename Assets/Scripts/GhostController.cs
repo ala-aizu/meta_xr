@@ -21,7 +21,7 @@ public class GhostController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!agent) return;
+        if (!agent || !agent.enabled) return;
         
         Vector3 target = Camera.main.transform.position;
 
@@ -31,6 +31,7 @@ public class GhostController : MonoBehaviour
 
     public void KillGhost()
     {
+        Debug.Log("killing ghost..");
         Destroy(this.gameObject);
     }
 }
